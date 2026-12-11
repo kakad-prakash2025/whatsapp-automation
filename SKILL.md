@@ -5,14 +5,12 @@ description: Automate WhatsApp Web messaging, read chats/messages/contacts, mana
 
 # WhatsApp Automation Skill
 
-Use this skill to interact with WhatsApp Web through the local `cowork-whatsapp-plugin` CLI (`dist/src/cli.js`).
+Use this skill to interact with WhatsApp Web through the bundled `cowork-whatsapp-plugin` CLI (`dist/src/cli.js`) inside this skill folder.
 
 ## Setup & Prerequisites
 
-1. Locate the plugin directory:
-   - If you are inside the `whatsapp-plugin` repository, use the current working directory.
-   - Otherwise, use `$WHATSAPP_PLUGIN_DIR` (or ask the user for the path to their cloned `whatsapp-automation` / `whatsapp-plugin` repo).
-2. Ensure the project is built (`dist/src/cli.js` exists). If not, run:
+1. Run commands from the root of this skill folder (the directory containing `SKILL.md` and `package.json`).
+2. Ensure dependencies are installed and TypeScript is built (`node_modules/` and `dist/src/cli.js` exist). If missing, run:
    ```bash
    npm install
    npm run build
@@ -26,13 +24,13 @@ Use this skill to interact with WhatsApp Web through the local `cowork-whatsapp-
 
 ## Running Skills
 
-Run any skill with:
+Run any skill from this skill directory with:
 
 ```bash
 node dist/src/cli.js <skill-name> '<json-input>'
 ```
 
-On PowerShell, wrap JSON cleanly using single quotes or escaped double quotes:
+On PowerShell, wrap JSON in single quotes:
 
 ```powershell
 node dist/src/cli.js send-text-message '{"phoneNumber":"+1234567890","message":"Hello!"}'
