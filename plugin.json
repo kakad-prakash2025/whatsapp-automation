@@ -1,0 +1,78 @@
+{
+  "name": "cowork-whatsapp-plugin",
+  "version": "1.0.0",
+  "description": "WhatsApp Web integration plugin for Cowork",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "lint": "eslint src skills --ext .ts"
+  },
+  "keywords": [
+    "cowork",
+    "plugin",
+    "whatsapp",
+    "whatsapp-web",
+    "messaging",
+    "automation"
+  ],
+  "author": "Cowork Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cowork-plugins/whatsapp-plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/cowork-plugins/whatsapp-plugin/issues"
+  },
+  "homepage": "https://github.com/cowork-plugins/whatsapp-plugin#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.26.0",
+    "qrcode-terminal": "^0.12.0",
+    "axios": "^1.7.0",
+    "fs-extra": "^11.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/fs-extra": "^11.0.4",
+    "@types/qrcode-terminal": "^0.12.2",
+    "typescript": "^5.4.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.0",
+    "ts-jest": "^29.1.0"
+  },
+  "cowork": {
+    "manifest": "dist/index.js",
+    "skills": [
+      "send-text-message",
+      "send-media-message",
+      "send-location",
+      "send-contact",
+      "get-messages",
+      "get-chats",
+      "get-contacts",
+      "get-connection-status",
+      "get-qr-code",
+      "manage-chat",
+      "delete-message",
+      "forward-message"
+    ],
+    "configSchema": "config/default.json",
+    "permissions": [
+      "whatsapp:send",
+      "whatsapp:receive",
+      "whatsapp:contacts:read",
+      "whatsapp:chats:read",
+      "whatsapp:chats:manage",
+      "whatsapp:media:send"
+    ]
+  }
+}
